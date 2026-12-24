@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup/popup.css">
+  <title>Minimal LinkedIn</title>
+</head>
+<body>
+  <header>
+    <h1>Minimal LinkedIn</h1>
+    <p id="not-linkedin" class="note" hidden>Open LinkedIn in this tab to see the effect. Settings still save.</p>
+  </header>
+  <main>
+    <label class="row"><span>Left icon sidebar</span><input type="checkbox" data-key="leftSidebar" checked></label>
+    <label class="row"><span>Hide LinkedIn News &amp; puzzles</span><input type="checkbox" data-key="hideRightRail" checked></label>
+    <label class="row"><span>Hide promoted / sponsored posts</span><input type="checkbox" data-key="hideSponsored" checked></label>
+    <label class="row"><span>Hide suggested posts</span><input type="checkbox" data-key="hideSuggested" checked></label>
+    <label class="row"><span>Hide Premium &amp; For Business</span><input type="checkbox" data-key="hidePremium" checked></label>
+  </main>
+  <footer>
+    <button id="reset" type="button">Reset defaults</button>
+    <span>Saved instantly</span>
+  </footer>
+  <script src="popup/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light dark;
+  --ink: #141414;
+  --muted: #6b6f76;
+  --line: #e6e6e6;
+  --track-off: #d4d4d4;
+  --track-on: #0a66c2;
+  --paper: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f2f2f2;
+    --muted: #9aa0a6;
+    --line: #2a2a2a;
+    --track-off: #3a3a3a;
+    --paper: #161616;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  width: 320px;
+  margin: 0;
+  padding: 16px 16px 12px;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+h1 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.note { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+.width-row {
+  display: grid;
+  grid-template-columns: auto 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 550;
+}
+.width-row output { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 400; }
+input[type="range"] { width: 100%; accent-color: var(--track-on); }
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.row small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.row input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--track-off);
+  position: relative;
+  cursor: pointer;
+  transition: background 120ms ease;
+  margin: 0;
+}
+.row input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 120ms ease;
+}
+.row input[type="checkbox"]:checked { background: var(--track-on); }
+.row input[type="checkbox"]:checked::after { transform: translateX(16px); }
+.row input[type="checkbox"]:focus-visible { outline: 2px solid var(--track-on); outline-offset: 2px; }
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+#reset {
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+#reset:hover { border-color: var(--muted); }

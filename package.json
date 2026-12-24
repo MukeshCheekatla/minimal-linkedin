@@ -1,0 +1,16 @@
+{
+  "name": "minimal-linkedin",
+  "private": true,
+  "version": "1.6.0",
+  "description": "Minimal LinkedIn — TypeScript sources compiled to dist/ for Chrome/Brave unpacked loading.",
+  "scripts": {
+    "build": "node scripts/clean-dist.mjs && tsc -p tsconfig.json && node scripts/copy-static.mjs",
+    "watch": "tsc -w -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "zip": "pnpm run build && node scripts/zip-dist.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "typescript": "^5.6.0"
+  }
+}
